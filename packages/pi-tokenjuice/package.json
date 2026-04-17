@@ -1,0 +1,60 @@
+{
+  "name": "pi-tokenjuice",
+  "version": "0.1.0",
+  "description": "Tokenjuice output compaction extension for the pi coding agent",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-coding-agent",
+    "tokenjuice",
+    "compaction",
+    "token-reduction"
+  ],
+  "license": "MIT",
+  "author": "Benjamin Kitt <benjaminkitt@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benjaminkitt/pi-ext.git",
+    "directory": "packages/pi-tokenjuice"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": ">=0.67.0"
+  },
+  "peerDependenciesMeta": {
+    "@mariozechner/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@mariozechner/pi-coding-agent": "^0.67.0",
+    "@types/node": "^25.6.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "pi": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  }
+}
